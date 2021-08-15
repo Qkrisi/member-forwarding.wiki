@@ -116,7 +116,7 @@ It's recommended to use `[MethodImpl(MethodImplOptions.NoInlining)]` on methods 
 
 Methods with the `extern` keyword can be used, it might throw some runtime warnings, but it will work. It can be used to avoid declaring a method body.
 
-**To forward extern methods, add a `[MethodImpl(MethodImplOptions.InternalCall)]` attribute to the method!**
+**To forward `extern` methods, add a `[MethodImpl(MethodImplOptions.InternalCall)]` attribute to the method!**
 
 ```cs
 using System.Runtime.CompilerServices;
