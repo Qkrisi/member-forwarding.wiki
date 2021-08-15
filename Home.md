@@ -100,7 +100,7 @@ namespace MemberForwardingDemo
 		
 		[MemberForward(typeof(Foo), "OriginalVariable")]
 		[MethodImpl(MethodImplOptions.NoInlining)]
-		static int get_ForwardVariable(object instance) => default;
+		static int get_ForwardVariable(Foo instance) => default;
 		
 		static void Main()
 		{
