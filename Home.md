@@ -12,6 +12,10 @@ Using directive: `MemberForwarding`
 
 To forward members, add the `MemberForward` attribute to either a method or a property.
 
+If you have reference to the type that you wish to forward to, use `MemberForward(Type _type, string name)`
+
+Otherwise, use `MemberForward(string FullTypeName, string name, string AssemblyName = null)`
+
 Then at runtime, call either `MemberForwardControls.ForwardAll(string HarmonyID)` or `MemberForwardControls.ForwardTypes(string HarmonyID, params Type[] types)`
 
 Forwarded methods/variables will call the original members.
