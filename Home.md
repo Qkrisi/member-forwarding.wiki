@@ -65,7 +65,7 @@ namespace MemberForwardingDemo
 {
 	class Foo
 	{
-		private bool OriginalMethod()
+		private bool OriginalMethod(int arg)
 		{
 			 return OriginalVariable == 3;
 		}
@@ -80,7 +80,7 @@ namespace MemberForwardingDemo
 		[MemberForward(typeof(Foo), "OriginalMethod")]
 		[ObjectReference(typeof(Program, "Instance"))]
 		[MethodImpl(MethodImplOptions.NoInlining)]
-		static bool ForwardMethod() => default;
+		static bool ForwardMethod(int arg) => default;
 		
 		[MemberForward(typeof(Foo), "OriginalVariable")]
 		[ObjectReference(typeof(Program, "Instance"))]
@@ -92,7 +92,7 @@ namespace MemberForwardingDemo
 		
 		[MemberForward(typeof(Foo), "OriginalMethod")]
 		[MethodImpl(MethodImplOptions.NoInlining)]
-		static bool ForwardMethod(object __instance) => default;
+		static bool ForwardMethod(object __instance, int arg) => default;
 		
 		[MemberForward(typeof(Foo), "OriginalVariable")]
 		[MethodImpl(MethodImplOptions.NoInlining)]
