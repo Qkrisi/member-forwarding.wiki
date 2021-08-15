@@ -49,7 +49,7 @@ namespace MemberForwardingDemo
 			[MethodImpl(MethodImplOptions.NoInlining)] set;
 		}
 		
-		static void Main()
+		public static void Main()
 		{
 			MemberForwardControls.ForwardAll("demo");
 		}
@@ -108,7 +108,7 @@ namespace MemberForwardingDemo
 		[MethodImpl(MethodImplOptions.NoInlining)]
 		static int get_ForwardVariable(Foo instance) => default;
 		
-		static void Main()
+		public static void Main()
 		{
 			MemberForwardControls.ForwardAll("demo");
 		}
@@ -118,7 +118,7 @@ namespace MemberForwardingDemo
 
 ## Notes
 
-It's recommended to use `[MethodImpl(MethodImplOptions.NoInlining)]` on methods and accessors to make sure compiler doesn't "remove" (inline) these methods.
+It's recommended to use `[MethodImpl(MethodImplOptions.NoInlining)]` on methods and accessors to make sure compiler doesn't "remove" ([inline](https://mattwarren.org/2016/03/09/adventures-in-benchmarking-method-inlining/)) these methods.
 
 Methods with the `extern` keyword can be used, it might throw some runtime warnings, but it will work. It can be used to avoid declaring a method body.
 
@@ -148,7 +148,7 @@ namespace MemberForwardingDemo
 		static extern bool ForwardMethod(out int arg);
 		
 		
-		static void Main()
+		public static void Main()
 		{
 			MemberForwardControls.ForwardAll("demo");
 		}
