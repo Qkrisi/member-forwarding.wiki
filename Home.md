@@ -118,7 +118,7 @@ namespace MemberForwardingDemo
 
 ## Notes
 
-It's recommended to use `[MethodImpl(MethodImplOptions.NoInlining)]` on methods and accessors to make sure compiler doesn't "remove" ([inline](https://mattwarren.org/2016/03/09/adventures-in-benchmarking-method-inlining/)) these methods.
+It's recommended to use `[MethodImpl(MethodImplOptions.NoInlining)]` on methods and accessors to make sure compiler doesn't "remove" ([inline](https://en.wikipedia.org/wiki/Inline_expansion)) these methods.
 
 Methods with the `extern` keyword can be used, it might throw some runtime warnings, but it will work. It can be used to avoid declaring a method body.
 
